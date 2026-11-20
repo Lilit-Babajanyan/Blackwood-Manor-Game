@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+*-debug.log
+.DS_Store
+.firebase/
+
+.next-*/
+functions/lib/
+functions/.env*
+!functions/.env.example

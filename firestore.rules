@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owns(uid) { return request.auth != null && request.auth.uid == uid; }
+  function knownClue(id) { return id in ['arthurs-letter','apple-strudel','silver-fork','gladys-notebook','unfinished-note','eleanors-will','visitors-book','telephone-log']; }
+  match /users/{uid} {
+   allow read: if owns(uid);
+   allow create, update: if owns(uid) && request.resource.data.keys().hasOnly(['displayName','createdAt']) && request.resource.data.displayName is string && request.resource.data.displayName.size() <= 100 && request.resource.data.createdAt is timestamp;
+  }
+  match /users/{uid}/clues/{id} {
+   allow read: if owns(uid);
+   allow create: if owns(uid) && knownClue(id) && request.resource.data.keys().hasOnly(['clueId','discoveredAt']) && request.resource.data.clueId == id && request.resource.data.discoveredAt == request.time;
+   allow update, delete: if false;
+  }
+  match /users/{uid}/gameProgress/blackwoodManor {
+   allow read: if owns(uid);
+   allow create: if owns(uid) && request.resource.data.keys().hasOnly(['currentRoom','updatedAt','startedAt','status']) && request.resource.data.currentRoom in ['dining','kitchen','study','hallway'] && request.resource.data.updatedAt == request.time && request.resource.data.startedAt == request.time && request.resource.data.status == 'in_progress';
+   allow update: if owns(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['currentRoom','updatedAt']) && request.resource.data.currentRoom in ['dining','kitchen','study','hallway'] && request.resource.data.updatedAt == request.time;
+  }
+  match /users/{uid}/results/{id} { allow read: if owns(uid); allow write: if false; }
+  match /{document=**} { allow read, write: if false; }
+ }
+}
