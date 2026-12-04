@@ -3,43 +3,27 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
-    "start": "node scripts/serve.mjs",
-    "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/*.test.ts",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-blackwood \"node --import tsx --test tests/firestore.rules.test.ts\"",
-    "format": "prettier --write src tests scripts package.json tsconfig.json next.config.ts firebase.json README.md",
-    "test:integration": "npm --prefix functions run build && firebase emulators:exec --only auth,firestore,functions --project demo-blackwood \"node --import tsx --test --test-concurrency=1 tests/*.test.ts\"",
-    "lint": "eslint src tests functions/src",
-    "functions:build": "npm --prefix functions run build",
-    "demo": "npm run functions:build && node scripts/demo.mjs"
+    "dev": "npm --workspace public run dev",
+    "dev:full": "node scripts/dev.mjs",
+    "build": "npm --workspace public run build",
+    "start": "npm --workspace public run start",
+    "demo": "node scripts/demo.mjs",
+    "backend:dev": "npm --prefix src run dev",
+    "db:migrate": "npm --prefix src run db:migrate",
+    "typecheck": "npm --workspace public run typecheck",
+    "lint": "eslint public/src tests src/src src/tests scripts",
+    "test": "TSX_TSCONFIG_PATH=public/tsconfig.json node --import tsx --test tests/*.test.ts",
+    "test:integration": "node scripts/integration.mjs",
+    "format": "prettier --write public/src tests src/src src/tests scripts package.json public/package.json public/next.config.ts public/tsconfig.json",
+    "db:setup": "npm --prefix src run db:setup"
   },
-  "dependencies": {
-    "@fontsource/cinzel": "^5.3.0",
-    "@fontsource/cormorant-garamond": "^5.3.0",
-    "@reduxjs/toolkit": "^2.11.0",
-    "firebase": "^12.6.0",
-    "firebase-admin": "^14.5.1",
-    "firebase-functions": "^7.4.0",
-    "motion": "^14.14.0",
-    "next": "16.4.6",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-redux": "^9.2.0"
-  },
+  "workspaces": [
+    "public"
+  ],
   "devDependencies": {
-    "@firebase/rules-unit-testing": "^5.0.0",
-    "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
-    "firebase-tools": "^15.37.0",
     "prettier": "^3.10.1",
-    "tailwindcss": "^4.3.5",
-    "tsx": "^4.20.0",
-    "typescript": "^5.9.3"
+    "tsx": "^4.20.0"
   }
 }

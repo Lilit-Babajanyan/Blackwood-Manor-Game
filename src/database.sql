@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS "Users" (
+  "id" SERIAL PRIMARY KEY,
+  "username" VARCHAR(100) NOT NULL,
+  "email" VARCHAR(254) NOT NULL UNIQUE,
+  "passwordHash" VARCHAR(255) NOT NULL,
+  "createdAt" TIMESTAMP WITH TIME ZONE NOT NULL,
+  "updatedAt" TIMESTAMP WITH TIME ZONE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS "DiscoveredClues" (
+  "id" SERIAL PRIMARY KEY,
+  "userId" INTEGER NOT NULL REFERENCES "Users"("id") ON DELETE CASCADE,
+  "clueId" VARCHAR(80) NOT NULL,
+  "discoveredAt" TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+  CONSTRAINT "discovered_clues_user_clue_unique" UNIQUE ("userId", "clueId")
+);

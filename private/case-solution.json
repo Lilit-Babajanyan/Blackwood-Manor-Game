@@ -1,1 +1,0 @@
-{"note":"Retired. The authoritative solution is in functions/src/validation.ts and must never be imported by frontend code."}
