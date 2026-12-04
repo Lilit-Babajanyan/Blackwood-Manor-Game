@@ -4,11 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node --watch src/server.js",
-    "start": "node src/server.js",
+    "dev": "node --watch server/server.js",
+    "start": "node server/server.js",
     "db:migrate": "npm run db:setup",
     "test": "node --test --test-concurrency=1 tests/*.test.js",
-    "db:setup": "node src/setup-database.js"
+    "db:setup": "node server/setup-database.js"
   },
   "dependencies": {
     "express": "^5.1.0",

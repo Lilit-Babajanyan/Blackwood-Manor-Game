@@ -3,11 +3,11 @@ import assert from "node:assert/strict";
 import request from "supertest";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
-import { createApp } from "../src/app.js";
-import { User, DiscoveredClue } from "../src/models/index.js";
-import { sequelize } from "../src/config/database.js";
-import { validClueIds } from "../src/services/clue.service.js";
-import { setupDatabase } from "../src/setup-database.js";
+import { createApp } from "../server/app.js";
+import { User, DiscoveredClue } from "../server/models/index.js";
+import { sequelize } from "../server/config/database.js";
+import { validClueIds } from "../server/services/clue.service.js";
+import { setupDatabase } from "../server/setup-database.js";
 const app = createApp();
 const origin = "http://127.0.0.1:3000";
 const mutation = (agent, path) =>
@@ -249,8 +249,8 @@ test("a database connection failure becomes a safe 503 response", async () => {
       `
   import request from 'supertest';
   import jwt from 'jsonwebtoken';
-  import {createApp} from './src/app.js';
-  import {sequelize} from './src/config/database.js';
+  import {createApp} from './server/app.js';
+  import {sequelize} from './server/config/database.js';
   const token=jwt.sign({},process.env.JWT_SECRET,{subject:'1',issuer:'blackwood-manor',audience:'blackwood-game',expiresIn:'1h'});
   const response=await request(createApp()).get('/api/clues').set('Cookie','blackwood_session='+token);
   console.log(JSON.stringify({status:response.status,body:response.body}));
@@ -279,8 +279,8 @@ test("production registration uses a host-only Secure HttpOnly cookie", async ()
       "-e",
       `
   import request from 'supertest';
-  import {createApp} from './src/app.js';
-  import {sequelize} from './src/config/database.js';
+  import {createApp} from './server/app.js';
+  import {sequelize} from './server/config/database.js';
   const response=await request(createApp()).post('/api/auth/register').set('Origin','https://blackwood.example').set('X-CSRF-Protection','1').send({username:'Production Cookie Test',email:'production-'+crypto.randomUUID()+'@example.com',password:'LocalPassword123!'});
   const cookie=response.headers['set-cookie']?.[0]||'';
   console.log(JSON.stringify({status:response.status,flags:[cookie.startsWith('__Host-blackwood_session='),cookie.includes('HttpOnly'),cookie.includes('Secure'),cookie.includes('SameSite=Lax'),cookie.includes('Path=/'),!cookie.includes('Domain=')]}));
@@ -312,7 +312,7 @@ test("an occupied API port fails visibly instead of reporting ready and exiting 
   try {
     assert.throws(
       () =>
-        execFileSync(process.execPath, ["src/server.js"], {
+        execFileSync(process.execPath, ["server/server.js"], {
           cwd: process.cwd(),
           env: { ...process.env, HOST: "127.0.0.1", PORT: String(port) },
           encoding: "utf8",

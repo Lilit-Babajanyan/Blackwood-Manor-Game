@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { root } from "./local-database.mjs";
 const run = promisify(execFile);
 export async function setupDatabase(env) {
-  await run(process.execPath, [join(root, "src/src/setup-database.js")], {
+  await run(process.execPath, [join(root, "src/server/setup-database.js")], {
     cwd: join(root, "src"),
     env,
   });
@@ -50,7 +50,7 @@ export async function serve(env) {
   };
   const backend = spawn(
     process.execPath,
-    [join(root, "src/src/server.js")],
+    [join(root, "src/server/server.js")],
     { ...options, cwd: join(root, "src") },
   );
   const frontend = spawn(

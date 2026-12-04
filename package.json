@@ -11,10 +11,10 @@
     "backend:dev": "npm --prefix src run dev",
     "db:migrate": "npm --prefix src run db:migrate",
     "typecheck": "npm --workspace public run typecheck",
-    "lint": "eslint public/src tests src/src src/tests scripts",
+    "lint": "eslint public/app public/components public/context public/data public/lib public/store public/types tests src/server src/tests scripts",
     "test": "TSX_TSCONFIG_PATH=public/tsconfig.json node --import tsx --test tests/*.test.ts",
     "test:integration": "node scripts/integration.mjs",
-    "format": "prettier --write public/src tests src/src src/tests scripts package.json public/package.json public/next.config.ts public/tsconfig.json",
+    "format": "prettier --write public/app public/components public/context public/data public/lib public/store public/types tests src/server src/tests scripts package.json public/package.json public/next.config.ts public/tsconfig.json",
     "db:setup": "npm --prefix src run db:setup"
   },
   "workspaces": [

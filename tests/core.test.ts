@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validateAuth } from "../public/src/lib/validation";
-import { clues, rooms, isClueId } from "../public/src/data/case";
+import { validateAuth } from "../public/lib/validation";
+import { clues, rooms, isClueId } from "../public/data/case";
 import {
   makeStore,
   selectRoom,
   selectClue,
   resetInvestigation,
-} from "../public/src/store/investigation";
+} from "../public/store/investigation";
 test("registration validates names, email, password strength and confirmation", () => {
   const valid = {
     name: "Detective",
@@ -51,7 +51,7 @@ test("clue IDs are unique and point to existing rooms", () => {
   assert.equal(isClueId("nonexistent"), false);
 });
 
-import { evaluateTheory } from "../src/src/services/theory.service.js";
+import { evaluateTheory } from "../src/server/services/theory.service.js";
 import { readFileSync, existsSync } from "node:fs";
 test("final theory validates unordered suspects and one motive", () => {
   for (const ids of [
@@ -92,7 +92,8 @@ test("every scene, character, and evidence image exists and clue IDs match the s
   assert.deepEqual([...ids].sort(), clues.map((c) => c.id).sort());
   for (const entity of [...rooms, ...clues])
     assert.ok(
-      entity.image && existsSync("public/public" + entity.image),
+      entity.image &&
+        existsSync("photos" + entity.image.replace("/assets", "")),
       entity.image,
     );
 });

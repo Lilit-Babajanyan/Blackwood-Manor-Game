@@ -1,5 +1,8 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 const config: NextConfig = {
+  outputFileTracingRoot: path.join(__dirname, ".."),
+  outputFileTracingIncludes: { "/assets/*": ["../photos/**/*"] },
   distDir: process.env.NEXT_DIST_DIR || ".next",
   images: { unoptimized: true },
   trailingSlash: true,
